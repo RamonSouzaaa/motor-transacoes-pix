@@ -12,6 +12,7 @@ Nesta arquitetura, o código foi blindado e estruturado utilizando os seguintes 
 *   **Method Chaining (API Fluida):** Modelagem da classe `ChavePix` permitindo o encadeamento de métodos através do retorno do próprio objeto (`return this`), melhorando drasticamente a legibilidade da criação de dados.
 *   **Method Overloading (Sobrecarga de Métodos):** Implementação de variações do método `processar` na classe `TransacaoPIX`, permitindo que o sistema processe transferências tradicionais ou calcule regras de cupons promocionais dinamicamente.
 *   **Programação Voltada para Interfaces & Dynamic Binding:** Isolamento da lógica de validação através da interface `ValidadorTransacao`. A JVM decide em tempo de execução (*runtime*) qual implementação utilizar, aplicando o polimorfismo em sua essência.
+* **Tipagem Segura com múltiplos Enums:** Uso do enum TipoChavePix para restringir os tipos de chaves aceitos pelo sistema, eliminando bugs de digitação (strings mágicas).
 
 ---
 
