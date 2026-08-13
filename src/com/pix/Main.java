@@ -5,6 +5,7 @@ import com.pix.enums.TipoPessoa;
 import com.pix.model.ChavePix;
 import com.pix.model.Entidade;
 import com.pix.service.TransacaoPIX;
+import com.pix.service.ValidadorPadrao;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -26,7 +27,7 @@ public class Main {
         
         System.out.println(entidadePessoa.toString());
         System.out.println("------------------------------\n");
-        TransacaoPIX transacaoPix = new TransacaoPIX();
+        TransacaoPIX transacaoPix = new TransacaoPIX(new ValidadorPadrao());
         transacaoPix.processar(entidadeEmpresa, entidadePessoa, 3000);
         System.out.println(entidadePessoa.toString());
         System.out.println("------------------------------\n");

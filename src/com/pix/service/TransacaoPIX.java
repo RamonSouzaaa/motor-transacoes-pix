@@ -6,8 +6,8 @@ import com.pix.model.Entidade;
 public class TransacaoPIX {
     private final ValidadorTransacao validador;
 
-    public TransacaoPIX() {
-        this.validador = new ValidadorPadrao();
+    public TransacaoPIX(ValidadorTransacao validador) {
+        this.validador = validador;
     }
 
     private void validar(double valor, double saldo) {
@@ -20,8 +20,16 @@ public class TransacaoPIX {
         entidadeOrigem.saque(valor);
         entidadeDestino.deposito(valor);
     }
-    
-    public boolean processar(Entidade entidadeOrigem, 
+
+    private void transacionarComDesconto(Entidade entidadeOrigem,
+                                         Entidade entidadeDestino,
+                                         double valor,
+                                         double valorComDesconto) {
+        entidadeOrigem.saque(valorComDesconto);
+        entidadeDestino.deposito(valor);
+    }
+
+    public void processar(Entidade entidadeOrigem, 
                              Entidade entidadeDestino, 
                              double valor) {
         this.validar(valor, 
@@ -30,18 +38,20 @@ public class TransacaoPIX {
         this.transacionar(entidadeOrigem, 
                           entidadeDestino,
                           valor);
-        return true;
     }
 
-    public boolean processar(Entidade entidadeOrigem, 
+    public void processar(Entidade entidadeOrigem, 
                              Entidade entidadeDestino, 
                              double valor, 
                              double descontoCupom) {
-        
-        double valorComDesconto = valor - ((descontoCupom / 100) * valor);
-        this.processar(entidadeOrigem, 
-                       entidadeDestino,
-                       valorComDesconto);
-        return true;
+        double valorComDesconto = (valor - descontoCupom);
+
+        this.validar(valorComDesconto,
+                     entidadeOrigem.getSaldo());
+
+        this.transacionarComDesconto(entidadeOrigem, 
+                                     entidadeDestino,
+                                     valor,
+                                     valorComDesconto);
     }
 }
